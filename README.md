@@ -36,6 +36,29 @@ npm run dev
 - `src/components/ChartFrame.tsx` is the shared SVG chart frame (axes,
   crosshair, tooltip).
 
+## Agent-run operations (`company/`)
+
+The project is maintained like a very small company run by a single agent:
+
+- `company/charter.md` is read first by every run and holds the hard limits
+  (no commits, no store changes, no public posts, no data collection, writes
+  only under `company/` and `store/`). `company/goals.md` is what runs are
+  measured against. `company/playbooks/` holds the procedures.
+- `scripts/agents/run.mjs <playbook>` is the only way a run starts. It
+  enforces the budget in `company/budget.json`: 5% of the owner's weekly
+  Claude budget across all runs in a week, plus a per-run turn, dollar and
+  time limit. When the cap is reached it writes `company/approvals/` and
+  stops; add an approval entry to `budget.json` to continue. Use
+  `--dry-run` to see the week's standing without launching.
+- `company/agent-settings.json` is the permission list the run gets.
+- `scripts/agents/smoke.mjs` checks the price data source without a model.
+- Reports land in `company/reports/`.
+
+```bash
+node scripts/agents/run.mjs operator --dry-run
+node scripts/agents/run.mjs operator
+```
+
 ## iOS and Android apps
 
 The apps are this site wrapped with Capacitor (`ios/` and `android/`).

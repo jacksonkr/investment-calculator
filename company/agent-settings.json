@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "Write(company/**)",
+      "Edit(company/**)",
+      "Write(store/**)",
+      "Edit(store/**)",
+      "Bash(node scripts/agents/smoke.mjs)",
+      "Bash(node scripts/agents/search-demand.mjs:*)",
+      "Bash(npm run lint)",
+      "Bash(npm run build)",
+      "Bash(git status)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(gh issue list:*)",
+      "Bash(gh issue view:*)"
+    ],
+    "deny": [
+      "Read(./keystore.properties)",
+      "Read(./upload-keystore.jks)",
+      "Read(./upload_certificate.pem)",
+      "Read(./**/*.pem)",
+      "Read(./android/local.properties)",
+      "Read(./.env*)",
+      "Read(./company/budget.json)",
+      "Edit(./company/budget.json)",
+      "Write(./company/budget.json)",
+      "Bash(git push:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(git reset:*)",
+      "Bash(git stash:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh issue create:*)",
+      "Bash(gh issue comment:*)",
+      "Bash(gh release:*)"
+    ]
+  }
+}

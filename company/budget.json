@@ -1,0 +1,40 @@
+{
+  "_comment": "Edited by the owner and by scripts/agents/run.mjs only. Agents never read or write this file. Dollar figures are Claude Code's client-side list-price estimates, the same figure the status line shows.",
+  "weekly_budget_usd": 100,
+  "weekly_budget_provisional": true,
+  "cap_pct": 5,
+  "week_starts_on": "monday",
+  "runs_config": {
+    "operator": {
+      "model": "opus",
+      "max_turns": 40,
+      "max_budget_usd": 3,
+      "max_minutes": 25
+    },
+    "marketing": {
+      "model": "sonnet",
+      "max_turns": 30,
+      "max_budget_usd": 2,
+      "max_minutes": 20
+    }
+  },
+  "notify": {
+    "github_issue": false,
+    "email_env": "AGENT_ALERT_EMAIL",
+    "resend_key_env": "RESEND_API_KEY"
+  },
+  "approvals": [],
+  "runs": [
+    {
+      "playbook": "operator",
+      "started": "2026-11-28T19:22:40.778Z",
+      "ended": "2026-11-28T19:25:08.490Z",
+      "minutes": 2.5,
+      "cost_usd": 0.89,
+      "turns": 30,
+      "subtype": "success",
+      "session_id": "dcaa3ee2-8e6a-4415-96ee-708148031760",
+      "report": "2026-11-28-operator.md"
+    }
+  ]
+}

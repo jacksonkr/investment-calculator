@@ -44,3 +44,10 @@ next-env.d.ts
 *.jks
 *.keystore
 keystore.properties
+
+# agent runner log
+company/.last-run.log
+
+# store API credentials never belong in the repo
+service-account*.json
+*.p8
