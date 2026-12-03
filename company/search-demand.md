@@ -1,4 +1,4 @@
-# Search demand, 2026-11-28
+# Search demand, 2026-11-29
 
 Live autocomplete, which reflects what people type most. App Store hints are
 ranked by Apple; Google rows carry Google's own relevance score. Rerun with
@@ -8,7 +8,7 @@ ranked by Apple; Google rows carry Google's own relevance score. Rerun with
 
 | word | hits |
 |---|---|
-| stock | 109 |
+| stock | 110 |
 | invested | 91 |
 | compound | 87 |
 | interest | 87 |
@@ -19,20 +19,20 @@ ranked by Apple; Google rows carry Google's own relevance score. Rerun with
 | simulator | 42 |
 | savings | 41 |
 | market | 40 |
-| money | 38 |
-| s&p | 36 |
-| 500 | 36 |
-| years | 35 |
-| ago | 35 |
+| money | 39 |
+| s&p | 33 |
+| 500 | 33 |
 | dividend | 33 |
 | free | 32 |
 | fund | 29 |
-| averaging | 24 |
+| years | 25 |
+| ago | 25 |
+| averaging | 25 |
+| bitcoin | 24 |
 | 1000 | 23 |
 | dollar | 23 |
 | cost | 23 |
 | wealth | 22 |
-| appreciation | 20 |
 
 ## Phrases that recur
 
@@ -93,7 +93,7 @@ ranked by Apple; Google rows carry Google's own relevance score. Rerun with
 ### if i invested
 
 - App Store: what if i invested
-- Google: if i invested $100 in bitcoin in 2010 how much would it be worth today (1256); if i invested 1000 in nvidia 10 years ago (1255); if i invested 1000 in bitcoin in 2010 (1254); if i invested $1 000 in s&p 500 20 years ago (1253); if i invested $1 000 in bitcoin in 2009 (1252); if i invested 10000 in nvidia 10 years ago (1251); if i invested $10 000 in gold 10 years ago (1250); if i invested 1000 in s&p 500 10 years ago (1050); if i invested 1000 in s&p 500 20 years ago (1003); if i invested $10 000 in s&p 500 10 years ago (1002); if i invested $100 in bitcoin in 2009 how much would it be worth today (1001); if i invested 10k in nvidia 10 years ago (1000); if i invested 1000 in nvidia 5 years ago (802); if i invested 100 in bitcoin in 2010 (801); if i invested 5000 in s&p 500 10 years ago (800)
+- Google: if i invested 1000 in bitcoin in 2010 (650); if i invested in s&p 500 calculator (601); if i invested 100 in bitcoin in 2010 (600); if i invested 1000 in amazon in 1997 (561); if i invested 10000 in bitcoin in 2010 (560); if i invested 1000 in bitcoin in 2009 (559); if i invested calculator (558); if i invested $100 in bitcoin in 2009 (557); if i invested 2000 in bitcoin in 2010 (556); if i invested 5000 in bitcoin in 2010 (555); if i invested 1000 in tesla in 2010 (554); if i invested 100 in bitcoin when it started (553); if i invested 100k in bitcoin in 2010 (552); if i invested in voo calculator (551); if i invested 1000 in nvidia in 2000 (550)
 - Google "if i invested app": if i invested in apple 20 years ago; if i invested in apple calculator; if i invested in apple 30 years ago; if i invested in apple 10 years ago; if i invested in apple; if i invested in apple in 2000; if i invested in apple 5 years ago; if i invested in apple in 1997; if i invested in apple 15 years ago; if i invest in apple today; if investment app; if i invested 1000 in apple 20 years ago; if i invested 1000 in apple in 2000; if i invested 1000 in apple 10 years ago; if i invested 1000 in apple in 1980
 
 ### s&p 500 calculator
@@ -106,7 +106,7 @@ ranked by Apple; Google rows carry Google's own relevance score. Rerun with
 
 - App Store: stock calculator; stock calculator, profit calc; the stock calculator; stock calculator - risk reward; stock calculator - calcon; stock calculator: investing; stock calculator plus; stock calculator & journal ai; stock calculators; fomo calc: stock calculator
 - Google: stock calculator profit (800); stock calculator over time (601); stock calculator return (600); stock calculator average (561); stock calculator with dividends (560); stock calculator app (559); stock calculator with dividend reinvestment (558); stock calculator what if (557); stock calculator nerdwallet (556); stock calculator if i had invested in (555); stock calculator historical (554); stock calculator profit over time (553); stock calculator nvidia (552); stock calculator good calculator (551); stock calculator s&p 500 (550)
-- Google "stock calculator app": stock calculator apple; stock calculator app free; stock appreciation calculator; stock appreciation calculator with dividends; shares calculator app; stock average calculator app; stock profit calculator app; stock market calculator app; stock lotto calculator app; best stock calculator app; stock trading calculator app; stock average calculator app download; sgx stock calculator app; stock investment calculator app; stock options calculator app
+- Google "stock calculator app": stock calculator apple; stock calculator app free; stock appreciation calculator; stock appreciation calculator with dividends; shares calculator app; stock average calculator app; stock profit calculator app; stock market calculator app; stock lotto calculator app; stock trading calculator app; stock average calculator app download; sgx stock calculator app; stock investment calculator app; stock options calculator app; stock price calculator app
 
 ### stock growth calculator
 
@@ -117,7 +117,7 @@ ranked by Apple; Google rows carry Google's own relevance score. Rerun with
 ### retirement calculator
 
 - App Store: retirement calculator with countdown; retirement calculator; free retirement calculator; military retirement calculator; best retirement calculator; retirement calculator, planner; retirement calculator.; retirement calculator: coastiq; retirement calculator tracker; retirement calculator & fire
-- Google: retirement calculator 401k (601); retirement calculator free (600); retirement calculator dave ramsey (562); retirement calculator with pension and social security (561); retirement calculator with social security (560); retirement calculator for couples (559); retirement calculator with pension (558); retirement calculator bankrate (557); retirement calculator military (556); retirement calculator fidelity (555); retirement calculator with inflation (554); retirement calculator ramit sethi (553); retirement calculator roth ira (552); retirement calculator with withdrawals (551); retirement calculator age (550)
+- Google: retirement calculator 401k (601); retirement calculator dave ramsey (600); retirement calculator free (562); retirement calculator with pension and social security (561); retirement calculator with social security (560); retirement calculator ramsey (559); retirement calculator by age (558); retirement calculator with pension (557); retirement calculator for couples (556); retirement calculator bankrate (555); retirement calculator nerdwallet (554); retirement calculator for married couples (553); retirement calculator military (552); retirement calculator fidelity (551); retirement calculator how long will my money last (550)
 - Google "retirement calculator app": retirement calculator app free; retirement calculator app iphone; retirement calculator app android; retirement calculator application; retirement calculator app canada; retirement appreciation calculator; epf retirement calculator app; military retirement calculator app; best retirement calculator app; retirement date calculator app; retirement calculator countdown app; bitcoin retirement calculator app; best retirement calculator app free; military retirement calculator app free download; navy retirement calculator app
 
 ### dividend calculator
@@ -141,13 +141,13 @@ ranked by Apple; Google rows carry Google's own relevance score. Rerun with
 ### portfolio growth
 
 - App Store: no suggestions
-- Google: portfolio growth calculator (1250); portfolio growth estimator (601); portfolio growth chart (600); portfolio growth calculator with withdrawals (561); portfolio growth meaning (560); portfolio growth manager (559); portfolio growth strategies (558); portfolio growth officer (557); portfolio growth calculator with dividends (556); portfolio growth marketing (555); portfolio growth reddit (554); growth portfolio successfactors (553); growth portfolio example (552); growth portfolio allocation (551); growth portfolio wealthsimple (550)
+- Google: portfolio growth calculator (1250); portfolio growth estimator (601); portfolio growth chart (600); portfolio growth calculator with withdrawals (561); portfolio growth meaning (560); portfolio growth manager (559); portfolio growth strategies (558); portfolio growth officer (557); portfolio growth calculator with dividends (556); portfolio growth marketing (555); portfolio growth reddit (554); growth portfolio successfactors (553); growth portfolio example (552); growth portfolio american funds (551); growth portfolio allocation (550)
 - Google "portfolio growth app": no suggestions
 
 ### dollar cost averaging
 
 - App Store: no suggestions
-- Google: dollar cost averaging vs lump sum (601); dollar cost averaging calculator (600); dollar cost averaging definition (562); dollar cost averaging meaning (561); dollar cost averaging vs lump sum investing (560); dollar cost averaging strategy (559); dollar cost averaging investing (558); dollar cost averaging selling (557); dollar cost averaging stocks (556); dollar cost averaging explained (555); dollar cost averaging formula (554); dollar cost averaging example (553); dollar cost averaging is a technique typically used for (552); dollar cost averaging vs timing the market (551); dollar cost averaging reddit (550)
+- Google: dollar cost averaging vs lump sum (1250); dollar cost averaging calculator (601); dollar cost averaging definition (600); dollar cost averaging meaning (561); dollar cost averaging vs lump sum investing (560); dollar cost averaging strategy (559); dollar cost averaging vs buying the dip (558); dollar cost averaging into s&p 500 (557); dollar cost averaging in the stock market (556); dollar cost averaging weekly vs monthly (555); dollar cost averaging investing (554); dollar cost averaging selling (553); dollar cost averaging stocks (552); dollar cost averaging explained (551); dollar cost averaging vs value averaging (550)
 - Google "dollar cost averaging app": dollar cost averaging approach; dollar cost averaging calculator app; dollar cost averaging dca approach; best app for dollar cost averaging; how to apply dollar cost averaging; is dollar cost averaging worth it; does dollar cost averaging work; dollar cost averaging vs averaging down
 
 ### investment growth
@@ -177,7 +177,7 @@ ranked by Apple; Google rows carry Google's own relevance score. Rerun with
 ### how much would i have if i invested
 
 - App Store: no suggestions
-- Google: how much would i have if i invested $10 000 in bitcoin in 2010 (1250); how much would i have if i invested $1000 in bitcoin in 2010 (950); how much would i have if i invested 1000 in nvidia 10 years ago (700); how much would i have if i invested $100 in bitcoin in 2010 (604); how much would i have if i invested calculator (603); how much would i have if i invested in nvidia (602); how much would i have if i invested in s&p 500 (601); how much would i have if i invested $10 000 in bitcoin in 2009 (600); how much would i have if i invested $1000 in bitcoin in 2009 (556); how much would i have if i invested 10000 in s&p 500 (555); how much would i have if i invested 1000 in nvidia 20 years ago (554); how much would i have if i invested in nvidia 5 years ago (553); how much would i have if i invested $1 in bitcoin in 2010 (552); how much would i have if i invested $1000 in tesla in 2010 (551); how much would i have if i invested 1000 in s&p 500 (550)
+- Google: how much would i have if i invested $10 000 in bitcoin in 2010 (1258); how much would i have if i invested $1000 in bitcoin in 2010 (1257); how much would i have if i invested 1000 in nvidia 10 years ago (1256); how much would i have if i invested $100 in bitcoin in 2010 (1255); how much would i have if i invested $1000 in bitcoin in 2009 (1254); how much would i have if i invested 10000 in s&p 500 (1253); how much would i have if i invested 1000 in nvidia 20 years ago (1252); how much would i have if i invested in nvidia 5 years ago (1251); how much would i have if i invested $1 in bitcoin in 2010 (1250); how much would i have if i invested calculator (700); how much would i have if i invested in nvidia (601); how much would i have if i invested in s&p 500 (600); how much would i have if i invested $10 000 in bitcoin in 2009 (552); how much would i have if i invested $1000 in tesla in 2010 (551); how much would i have if i invested 1000 in s&p 500 (550)
 - Google "how much would i have if i invested app": how much would i have if i invested in apple; how much would i have if i invested in apple in 2000; how much would i have if i invested in apple 20 years ago; how much would i have if i invested in apple 10 years ago; how much would i have if i invested 1000 in apple 10 years ago; how much would i have if i invested $1000 in apple; how much would i have if i invested 1000 in apple 20 years ago; how much would i have if i invested $1 000 in apple in 2000; how much would i have if i invested $1000 in apple in 2010; how much would i have if i invested 10 000 in apple 20 years ago; how much would i have if i invested 10000 in apple 10 years ago; how much would i have if i invested 10000 in apple five years ago; how much would i have if i invested $1000 in apple in 1980; how much money would i have if i invested in apple in 1997; how much would i have made if i invested in apple
 
 ### stock market simulator

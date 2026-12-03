@@ -1,6 +1,6 @@
 // Deterministic runner for the company's agent runs.
 //
-//   node scripts/agents/run.mjs <playbook> [--dry-run]
+//   node scripts/agents/run.mjs <playbook> [--dry-run] [--max-usage <pct>]
 //
 // Owns the budget: reads company/budget.json, refuses to start a run that
 // would take the week past the cap, launches `claude -p` with hard turn and
@@ -57,6 +57,25 @@ if (remaining < MIN_RUN) {
 
 const perRun = Math.min(cfg.max_budget_usd, remaining);
 const lastReport = latestReport();
+
+// --max-usage <pct>: skip the run when the whole subscription's seven-day
+// usage (all work, not just this project) is at or above pct.
+const maxUsageAt = flags.indexOf("--max-usage");
+if (maxUsageAt !== -1) {
+  const limit = Number(flags[maxUsageAt + 1]);
+  if (!(limit > 0 && limit <= 100)) die("--max-usage needs a percentage, e.g. --max-usage 90");
+  const usage = await subscriptionUsage();
+  if (usage === null) {
+    console.log("[runner] could not read the subscription's weekly usage; skipping the run to be safe.");
+    process.exit(3);
+  }
+  console.log(`[runner] subscription weekly usage ${usage.pct}% (limit ${limit}%), resets ${usage.resets}`);
+  if (usage.pct >= limit) {
+    console.log("[runner] at or above the limit; skipping this run.");
+    process.exit(3);
+  }
+}
+
 console.log(`[runner] launching "${playbook}" on ${cfg.model}: max ${cfg.max_turns} turns, max $${perRun}, ${cfg.max_minutes} min`);
 if (dryRun) {
   console.log("[runner] dry run, not launching.");
@@ -80,20 +99,15 @@ const args = [
   "--max-turns", String(cfg.max_turns),
   "--max-budget-usd", String(perRun),
   "--settings", SETTINGS,
+  // Leave out the owner's own MCP servers, claude.ai connectors, skills,
+  // plugins and hooks: they cost tokens on every turn and the run needs none.
+  "--strict-mcp-config",
+  "--disable-slash-commands",
+  "--setting-sources", "project",
 ];
 
-// Strip the parent Claude Code session's variables so a nested launch works
-// the same from a terminal, a scheduler, or another session.
-const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("CLAUDE")));
-
 const started = new Date();
-// On Windows `claude` may be a .cmd shim or a native .exe; letting the shell
-// resolve it handles both. The prompt travels over stdin, so every argument
-// is a plain token that can be quoted safely.
-const child =
-  process.platform === "win32"
-    ? spawn(["claude", ...args].map((a) => `"${a}"`).join(" "), { cwd: ROOT, env, shell: true, stdio: ["pipe", "pipe", "inherit"] })
-    : spawn("claude", args, { cwd: ROOT, env, stdio: ["pipe", "pipe", "inherit"] });
+const child = launchClaude(args);
 child.stdin.end(prompt);
 
 let stdout = "";
@@ -147,6 +161,60 @@ child.on("close", (code) => {
 });
 
 // ---- Helpers ----------------------------------------------------------------
+
+function launchClaude(args) {
+  // Strip the parent Claude Code session's variables so a nested launch works
+  // the same from a terminal, a scheduler, or another session. The alert
+  // email settings are the runner's alone; the agent never needs them.
+  const notifyVars = [budget.notify?.email_env, budget.notify?.resend_key_env];
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(([k]) => !k.startsWith("CLAUDE") && !notifyVars.includes(k)),
+  );
+  // On Windows `claude` may be a .cmd shim or a native .exe; letting the shell
+  // resolve it handles both. The prompt travels over stdin, so every argument
+  // is a plain token that can be quoted safely.
+  return process.platform === "win32"
+    ? spawn(["claude", ...args].map((a) => `"${a}"`).join(" "), { cwd: ROOT, env, shell: true, stdio: ["pipe", "pipe", "inherit"] })
+    : spawn("claude", args, { cwd: ROOT, env, stdio: ["pipe", "pipe", "inherit"] });
+}
+
+// The subscription's seven-day usage, read from the rate-limit event Claude
+// Code emits after one tiny Haiku request (about $0.001). Null if it can't be
+// read, so the caller can fail safe.
+function subscriptionUsage() {
+  return new Promise((resolvePromise) => {
+    const child = launchClaude([
+      "-p", "--output-format", "stream-json", "--verbose",
+      "--model", "haiku", "--max-turns", "1",
+      "--strict-mcp-config", "--disable-slash-commands", "--setting-sources", "project",
+    ]);
+    child.stdin.end("Reply with OK.");
+    let out = "";
+    child.stdout.on("data", (d) => (out += d));
+    const timer = setTimeout(() => child.kill(), 60_000);
+    child.on("close", () => {
+      clearTimeout(timer);
+      for (const line of out.split("\n")) {
+        let event;
+        try {
+          event = JSON.parse(line);
+        } catch {
+          continue;
+        }
+        const info = event.type === "rate_limit_event" ? event.rate_limit_info : null;
+        const week = info?.unifiedWindows?.seven_day ?? (info?.rateLimitType === "seven_day" ? info : null);
+        if (typeof week?.utilization === "number") {
+          resolvePromise({
+            pct: Math.round(week.utilization * 100),
+            resets: week.resetsAt ? new Date(week.resetsAt * 1000).toLocaleString() : "unknown",
+          });
+          return;
+        }
+      }
+      resolvePromise(null);
+    });
+  });
+}
 
 function requestApproval(reason) {
   mkdirSync(APPROVALS, { recursive: true });

@@ -38,7 +38,8 @@ Read `store/listing.json` (App Store) and `store/play/listing.json` (Play).
 Check, and propose edits in the report, for:
 
 - Title and subtitle use the phrases from the competitor scan that fit our
-  scope. Title stays "Invest Calc".
+  scope. Title stays "Invest Calc: Compound Interest" in both stores (the
+  App Store name "Invest Calc" alone was taken; 1.0 shipped as "Invest-Calc").
 - The first sentence of each description says what the user can do in
   under 15 words.
 - No sentence could be read as investment advice or a performance promise.

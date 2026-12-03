@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "seeds": [
     "investment calculator",
     "compound interest",
@@ -604,64 +604,64 @@
       "google": {
         "terms": [
           {
-            "term": "if i invested $100 in bitcoin in 2010 how much would it be worth today",
-            "score": 1256
-          },
-          {
-            "term": "if i invested 1000 in nvidia 10 years ago",
-            "score": 1255
-          },
-          {
             "term": "if i invested 1000 in bitcoin in 2010",
-            "score": 1254
+            "score": 650
           },
           {
-            "term": "if i invested $1 000 in s&p 500 20 years ago",
-            "score": 1253
-          },
-          {
-            "term": "if i invested $1 000 in bitcoin in 2009",
-            "score": 1252
-          },
-          {
-            "term": "if i invested 10000 in nvidia 10 years ago",
-            "score": 1251
-          },
-          {
-            "term": "if i invested $10 000 in gold 10 years ago",
-            "score": 1250
-          },
-          {
-            "term": "if i invested 1000 in s&p 500 10 years ago",
-            "score": 1050
-          },
-          {
-            "term": "if i invested 1000 in s&p 500 20 years ago",
-            "score": 1003
-          },
-          {
-            "term": "if i invested $10 000 in s&p 500 10 years ago",
-            "score": 1002
-          },
-          {
-            "term": "if i invested $100 in bitcoin in 2009 how much would it be worth today",
-            "score": 1001
-          },
-          {
-            "term": "if i invested 10k in nvidia 10 years ago",
-            "score": 1000
-          },
-          {
-            "term": "if i invested 1000 in nvidia 5 years ago",
-            "score": 802
+            "term": "if i invested in s&p 500 calculator",
+            "score": 601
           },
           {
             "term": "if i invested 100 in bitcoin in 2010",
-            "score": 801
+            "score": 600
           },
           {
-            "term": "if i invested 5000 in s&p 500 10 years ago",
-            "score": 800
+            "term": "if i invested 1000 in amazon in 1997",
+            "score": 561
+          },
+          {
+            "term": "if i invested 10000 in bitcoin in 2010",
+            "score": 560
+          },
+          {
+            "term": "if i invested 1000 in bitcoin in 2009",
+            "score": 559
+          },
+          {
+            "term": "if i invested calculator",
+            "score": 558
+          },
+          {
+            "term": "if i invested $100 in bitcoin in 2009",
+            "score": 557
+          },
+          {
+            "term": "if i invested 2000 in bitcoin in 2010",
+            "score": 556
+          },
+          {
+            "term": "if i invested 5000 in bitcoin in 2010",
+            "score": 555
+          },
+          {
+            "term": "if i invested 1000 in tesla in 2010",
+            "score": 554
+          },
+          {
+            "term": "if i invested 100 in bitcoin when it started",
+            "score": 553
+          },
+          {
+            "term": "if i invested 100k in bitcoin in 2010",
+            "score": 552
+          },
+          {
+            "term": "if i invested in voo calculator",
+            "score": 551
+          },
+          {
+            "term": "if i invested 1000 in nvidia in 2000",
+            "score": 550
           }
         ]
       },
@@ -951,27 +951,27 @@
             "score": 556
           },
           {
-            "term": "best stock calculator app",
+            "term": "stock trading calculator app",
             "score": 555
           },
           {
-            "term": "stock trading calculator app",
+            "term": "stock average calculator app download",
             "score": 554
           },
           {
-            "term": "stock average calculator app download",
+            "term": "sgx stock calculator app",
             "score": 553
           },
           {
-            "term": "sgx stock calculator app",
+            "term": "stock investment calculator app",
             "score": 552
           },
           {
-            "term": "stock investment calculator app",
+            "term": "stock options calculator app",
             "score": 551
           },
           {
-            "term": "stock options calculator app",
+            "term": "stock price calculator app",
             "score": 550
           }
         ]
@@ -1102,11 +1102,11 @@
             "score": 601
           },
           {
-            "term": "retirement calculator free",
+            "term": "retirement calculator dave ramsey",
             "score": 600
           },
           {
-            "term": "retirement calculator dave ramsey",
+            "term": "retirement calculator free",
             "score": 562
           },
           {
@@ -1118,43 +1118,43 @@
             "score": 560
           },
           {
-            "term": "retirement calculator for couples",
+            "term": "retirement calculator ramsey",
             "score": 559
           },
           {
-            "term": "retirement calculator with pension",
+            "term": "retirement calculator by age",
             "score": 558
           },
           {
-            "term": "retirement calculator bankrate",
+            "term": "retirement calculator with pension",
             "score": 557
           },
           {
-            "term": "retirement calculator military",
+            "term": "retirement calculator for couples",
             "score": 556
           },
           {
-            "term": "retirement calculator fidelity",
+            "term": "retirement calculator bankrate",
             "score": 555
           },
           {
-            "term": "retirement calculator with inflation",
+            "term": "retirement calculator nerdwallet",
             "score": 554
           },
           {
-            "term": "retirement calculator ramit sethi",
+            "term": "retirement calculator for married couples",
             "score": 553
           },
           {
-            "term": "retirement calculator roth ira",
+            "term": "retirement calculator military",
             "score": 552
           },
           {
-            "term": "retirement calculator with withdrawals",
+            "term": "retirement calculator fidelity",
             "score": 551
           },
           {
-            "term": "retirement calculator age",
+            "term": "retirement calculator how long will my money last",
             "score": 550
           }
         ]
@@ -1698,11 +1698,11 @@
             "score": 552
           },
           {
-            "term": "growth portfolio allocation",
+            "term": "growth portfolio american funds",
             "score": 551
           },
           {
-            "term": "growth portfolio wealthsimple",
+            "term": "growth portfolio allocation",
             "score": 550
           }
         ]
@@ -1720,15 +1720,15 @@
         "terms": [
           {
             "term": "dollar cost averaging vs lump sum",
-            "score": 601
+            "score": 1250
           },
           {
             "term": "dollar cost averaging calculator",
-            "score": 600
+            "score": 601
           },
           {
             "term": "dollar cost averaging definition",
-            "score": 562
+            "score": 600
           },
           {
             "term": "dollar cost averaging meaning",
@@ -1743,39 +1743,39 @@
             "score": 559
           },
           {
-            "term": "dollar cost averaging investing",
+            "term": "dollar cost averaging vs buying the dip",
             "score": 558
           },
           {
-            "term": "dollar cost averaging selling",
+            "term": "dollar cost averaging into s&p 500",
             "score": 557
           },
           {
-            "term": "dollar cost averaging stocks",
+            "term": "dollar cost averaging in the stock market",
             "score": 556
           },
           {
-            "term": "dollar cost averaging explained",
+            "term": "dollar cost averaging weekly vs monthly",
             "score": 555
           },
           {
-            "term": "dollar cost averaging formula",
+            "term": "dollar cost averaging investing",
             "score": 554
           },
           {
-            "term": "dollar cost averaging example",
+            "term": "dollar cost averaging selling",
             "score": 553
           },
           {
-            "term": "dollar cost averaging is a technique typically used for",
+            "term": "dollar cost averaging stocks",
             "score": 552
           },
           {
-            "term": "dollar cost averaging vs timing the market",
+            "term": "dollar cost averaging explained",
             "score": 551
           },
           {
-            "term": "dollar cost averaging reddit",
+            "term": "dollar cost averaging vs value averaging",
             "score": 550
           }
         ]
@@ -2335,54 +2335,54 @@
         "terms": [
           {
             "term": "how much would i have if i invested $10 000 in bitcoin in 2010",
-            "score": 1250
+            "score": 1258
           },
           {
             "term": "how much would i have if i invested $1000 in bitcoin in 2010",
-            "score": 950
+            "score": 1257
           },
           {
             "term": "how much would i have if i invested 1000 in nvidia 10 years ago",
-            "score": 700
+            "score": 1256
           },
           {
             "term": "how much would i have if i invested $100 in bitcoin in 2010",
-            "score": 604
-          },
-          {
-            "term": "how much would i have if i invested calculator",
-            "score": 603
-          },
-          {
-            "term": "how much would i have if i invested in nvidia",
-            "score": 602
-          },
-          {
-            "term": "how much would i have if i invested in s&p 500",
-            "score": 601
-          },
-          {
-            "term": "how much would i have if i invested $10 000 in bitcoin in 2009",
-            "score": 600
+            "score": 1255
           },
           {
             "term": "how much would i have if i invested $1000 in bitcoin in 2009",
-            "score": 556
+            "score": 1254
           },
           {
             "term": "how much would i have if i invested 10000 in s&p 500",
-            "score": 555
+            "score": 1253
           },
           {
             "term": "how much would i have if i invested 1000 in nvidia 20 years ago",
-            "score": 554
+            "score": 1252
           },
           {
             "term": "how much would i have if i invested in nvidia 5 years ago",
-            "score": 553
+            "score": 1251
           },
           {
             "term": "how much would i have if i invested $1 in bitcoin in 2010",
+            "score": 1250
+          },
+          {
+            "term": "how much would i have if i invested calculator",
+            "score": 700
+          },
+          {
+            "term": "how much would i have if i invested in nvidia",
+            "score": 601
+          },
+          {
+            "term": "how much would i have if i invested in s&p 500",
+            "score": 600
+          },
+          {
+            "term": "how much would i have if i invested $10 000 in bitcoin in 2009",
             "score": 552
           },
           {
@@ -2609,7 +2609,7 @@
   "topWords": [
     [
       "stock",
-      109
+      110
     ],
     [
       "invested",
@@ -2653,23 +2653,15 @@
     ],
     [
       "money",
-      38
+      39
     ],
     [
       "s&p",
-      36
+      33
     ],
     [
       "500",
-      36
-    ],
-    [
-      "years",
-      35
-    ],
-    [
-      "ago",
-      35
+      33
     ],
     [
       "dividend",
@@ -2684,7 +2676,19 @@
       29
     ],
     [
+      "years",
+      25
+    ],
+    [
+      "ago",
+      25
+    ],
+    [
       "averaging",
+      25
+    ],
+    [
+      "bitcoin",
       24
     ],
     [
@@ -2708,8 +2712,8 @@
       20
     ],
     [
-      "bitcoin",
-      20
+      "2010",
+      18
     ],
     [
       "backtest",
@@ -2724,20 +2728,12 @@
       17
     ],
     [
-      "10",
-      16
-    ],
-    [
       "index",
       16
     ],
     [
       "best",
-      14
-    ],
-    [
-      "2010",
-      14
+      13
     ],
     [
       "mutual",
@@ -2748,23 +2744,27 @@
       12
     ],
     [
+      "2000",
+      12
+    ],
+    [
       "time",
       11
     ],
     [
-      "nvidia",
+      "monthly",
       11
+    ],
+    [
+      "ramsey",
+      10
     ],
     [
       "over",
       10
     ],
     [
-      "monthly",
-      10
-    ],
-    [
-      "2000",
+      "trading",
       10
     ]
   ],

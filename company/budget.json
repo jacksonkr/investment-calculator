@@ -1,12 +1,12 @@
 {
-  "_comment": "Edited by the owner and by scripts/agents/run.mjs only. Agents never read or write this file. Dollar figures are Claude Code's client-side list-price estimates, the same figure the status line shows.",
+  "_comment": "Edited by the owner and by scripts/agents/run.mjs only. Agents never read or write this file. Dollar figures are Claude Code's client-side list-price estimates, the same figure the status line shows. weekly_budget_usd is a ceiling the owner chose, not a measurement of the subscription: the subscription is shared with other work, so its weekly usage cannot be split by project. The week starts on Sunday so each runner week sits inside one subscription week, which resets Saturday 8pm Pacific.",
   "weekly_budget_usd": 100,
-  "weekly_budget_provisional": true,
+  "weekly_budget_provisional": false,
   "cap_pct": 5,
-  "week_starts_on": "monday",
+  "week_starts_on": "sunday",
   "runs_config": {
     "operator": {
-      "model": "opus",
+      "model": "sonnet",
       "max_turns": 40,
       "max_budget_usd": 3,
       "max_minutes": 25
@@ -35,6 +35,17 @@
       "subtype": "success",
       "session_id": "dcaa3ee2-8e6a-4415-96ee-708148031760",
       "report": "2026-11-28-operator.md"
+    },
+    {
+      "playbook": "operator",
+      "started": "2026-11-29T21:20:39.265Z",
+      "ended": "2026-11-29T21:21:02.486Z",
+      "minutes": 0.4,
+      "cost_usd": 0.09,
+      "turns": 9,
+      "subtype": "success",
+      "session_id": "a4949ac6-d49b-49bd-a117-932c6b16951b",
+      "report": "2026-11-29-operator.md"
     }
   ]
 }

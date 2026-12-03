@@ -53,6 +53,10 @@ The project is maintained like a very small company run by a single agent:
 - `company/agent-settings.json` is the permission list the run gets.
 - `scripts/agents/smoke.mjs` checks the price data source without a model.
 - Reports land in `company/reports/`.
+- On the owner's Mac, launchd runs `scripts/agents/scheduled.sh operator`
+  every Friday at 6pm (`~/Library/LaunchAgents/com.investcalc.agents.operator.plist`).
+  It passes `--max-usage 90`, which skips the run when the Claude
+  subscription's weekly usage, across all work, is 90% or more.
 
 ```bash
 node scripts/agents/run.mjs operator --dry-run
@@ -73,12 +77,15 @@ history directly (`NEXT_PUBLIC_NATIVE=1`, see `src/lib/native.ts`).
 
 ### iOS
 
-Archive the "Invest Calc" scheme in Xcode (or with `xcodebuild`) and upload
-it to App Store Connect.
+Archive the "Invest Calc" scheme from `ios/App/App.xcworkspace` in Xcode (or
+with `xcodebuild`, exporting with `store/ExportOptions.plist`) and upload it
+to App Store Connect. The app uses the UIScene lifecycle (`SceneDelegate.swift`),
+which builds with the iOS 27 SDK require.
 
 - `store/listing.json` holds the App Store listing text and screenshot
   list; `store/asc.mjs` pushes it through the App Store Connect API (run it
-  with no arguments for usage).
+  with no arguments for usage). For an update, start with
+  `node store/asc.mjs version <x.y>`.
 
 ### Android
 
