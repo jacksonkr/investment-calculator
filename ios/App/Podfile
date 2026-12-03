@@ -24,4 +24,11 @@ end
 
 post_install do |installer|
   assertDeploymentTarget(installer)
+  # Capacitor 7's pods declare iOS 14, which Xcode 27 no longer builds for;
+  # raise them to the app's own minimum.
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+    end
+  end
 end
