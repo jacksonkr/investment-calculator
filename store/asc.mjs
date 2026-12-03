@@ -5,6 +5,8 @@
 //
 // Commands:
 //   status               what is filled in and what is missing
+//   version <number>     opens a new version (e.g. 1.1) for an update
+//   withdraw             pulls the version out of App Review
 //   listing              name, subtitle, description, keywords, URLs, categories, copyright
 //   screenshots          replaces the iPhone and iPad screenshots
 //   age-rating           answers "none" to every age rating question
@@ -72,7 +74,9 @@ async function api(method, path, body) {
 const ref = (type, id) => ({ data: { type, id } });
 
 // The app, its editable app info and the version waiting to be submitted.
-async function context() {
+// `status` passes readOnly so it can still report on a version that is live
+// or in review.
+async function context({ readOnly = false } = {}) {
   const apps = await api("GET", `/v1/apps?filter[bundleId]=${listing.bundleId}`);
   const app = apps.data[0];
   if (!app) throw new Error(`No app with bundle ID ${listing.bundleId} in App Store Connect.`);
@@ -83,11 +87,15 @@ async function context() {
     infos.data[0];
 
   const versions = await api("GET", `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS`);
-  const version = versions.data.find((v) =>
-    ["PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"].includes(
-      v.attributes.appStoreState,
-    ),
-  );
+  const version =
+    versions.data.find((v) =>
+      ["PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"].includes(
+        v.attributes.appStoreState,
+      ),
+    ) ??
+    (readOnly
+      ? versions.data.toSorted((a, b) => b.attributes.createdDate.localeCompare(a.attributes.createdDate))[0]
+      : undefined);
   if (!version) throw new Error("No iOS version is open for editing. Create one in App Store Connect first.");
   return { app, info, version };
 }
@@ -113,7 +121,7 @@ async function versionLocalization(version) {
 
 const commands = {
   async status() {
-    const { app, info, version } = await context();
+    const { app, info, version } = await context({ readOnly: true });
     const infoLoc = await infoLocalization(info);
     const versionLoc = await versionLocalization(version);
     const sets = await api("GET", `/v1/appStoreVersionLocalizations/${versionLoc.id}/appScreenshotSets?include=appScreenshots`);
@@ -149,6 +157,43 @@ const commands = {
     console.log("\nApp Privacy answers can only be set on the website (App Privacy → Data Not Collected).");
   },
 
+  async version(versionString) {
+    if (!/^\d+\.\d+(\.\d+)?$/.test(versionString ?? "")) throw new Error("Usage: version <number>, e.g. version 1.1");
+    const apps = await api("GET", `/v1/apps?filter[bundleId]=${listing.bundleId}`);
+    const app = apps.data[0];
+    const versions = await api("GET", `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS`);
+    const existing = versions.data.find((v) => v.attributes.versionString === versionString);
+    if (existing) {
+      console.log(`Version ${versionString} already exists (${existing.attributes.appStoreState}).`);
+      return;
+    }
+    await api("POST", "/v1/appStoreVersions", {
+      data: {
+        type: "appStoreVersions",
+        attributes: { platform: "IOS", versionString },
+        relationships: { app: ref("apps", app.id) },
+      },
+    });
+    console.log(`Version ${versionString} created. Run listing, screenshots and build next.`);
+  },
+
+  async withdraw() {
+    // Pulls a version back out of App Review so its screenshots or text can
+    // change; it returns as Developer Rejected and can be submitted again.
+    const apps = await api("GET", `/v1/apps?filter[bundleId]=${listing.bundleId}`);
+    const subs = await api("GET", `/v1/reviewSubmissions?filter[app]=${apps.data[0].id}&filter[state]=WAITING_FOR_REVIEW,IN_REVIEW`);
+    if (!subs.data.length) {
+      console.log("Nothing is waiting for review.");
+      return;
+    }
+    for (const sub of subs.data) {
+      await api("PATCH", `/v1/reviewSubmissions/${sub.id}`, {
+        data: { type: "reviewSubmissions", id: sub.id, attributes: { canceled: true } },
+      });
+    }
+    console.log("Withdrawn from review. Apple may take a minute to release the version for editing.");
+  },
+
   async listing() {
     const { info, version } = await context();
     const infoLoc = await infoLocalization(info);
@@ -179,6 +224,8 @@ const commands = {
           keywords: listing.keywords,
           promotionalText: listing.promotionalText,
           supportUrl: listing.supportUrl,
+          // Apple rejects "What's New" on an app's first version.
+          ...(listing.whatsNew && version.attributes.versionString !== "1.0" ? { whatsNew: listing.whatsNew } : {}),
         },
       },
     });
@@ -339,7 +386,11 @@ const commands = {
   async build(number) {
     if (!number) throw new Error("Pass the build number, e.g. build 4");
     const { app, version } = await context();
-    const builds = await api("GET", `/v1/builds?filter[app]=${app.id}&filter[version]=${number}`);
+    // Build numbers restart with each version, so match the version too.
+    const builds = await api(
+      "GET",
+      `/v1/builds?filter[app]=${app.id}&filter[version]=${number}&filter[preReleaseVersion.version]=${version.attributes.versionString}`,
+    );
     const build = builds.data[0];
     if (!build) throw new Error(`Build ${number} isn't in App Store Connect.`);
     if (build.attributes.processingState !== "VALID") {
