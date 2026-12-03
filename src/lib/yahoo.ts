@@ -18,6 +18,10 @@ type ChartResponse = {
   };
 };
 
+// Indexes Yahoo reports as plain INDEX although dividends are reinvested,
+// with the name to show for each (Yahoo's is "S&P 500 (TR)").
+const TOTAL_RETURN_INDEXES: Record<string, string> = { "^SP500TR": "S&P 500" };
+
 /** Monthly prices for as far back as they go, or null for an unknown symbol. */
 export async function fetchHistory(symbol: string): Promise<PriceHistory | null> {
   // An explicit date range (1900 to 2100) is used instead of `range=max`,
@@ -47,10 +51,11 @@ export async function fetchHistory(symbol: string): Promise<PriceHistory | null>
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, close]) => ({ date, close }));
 
+  const totalReturnName = TOTAL_RETURN_INDEXES[result.meta.symbol];
   return {
     symbol: result.meta.symbol,
-    name: result.meta.longName ?? result.meta.shortName ?? result.meta.symbol,
-    includesDividends: result.meta.instrumentType !== "INDEX",
+    name: totalReturnName ?? result.meta.longName ?? result.meta.shortName ?? result.meta.symbol,
+    includesDividends: Boolean(totalReturnName) || result.meta.instrumentType !== "INDEX",
     prices,
   };
 }

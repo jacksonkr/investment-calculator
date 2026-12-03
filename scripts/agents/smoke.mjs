@@ -1,8 +1,9 @@
 // Model-free health check for the price data source the app depends on.
 // Exit 0 and one line "OK ..." when healthy, exit 1 and "FAIL ..." otherwise.
-// Mirrors the request in src/lib/yahoo.ts: full monthly history for ^GSPC.
+// Mirrors the request in src/lib/yahoo.ts: full monthly history for the
+// S&P 500 total-return index, the app's default.
 
-const symbol = process.argv[2] ?? "^GSPC";
+const symbol = process.argv[2] ?? "^SP500TR";
 const url =
   `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}` +
   `?period1=-2208988800&period2=4102444800&interval=1mo`;
@@ -29,8 +30,8 @@ try {
   const ageDays = last ? Math.round((Date.now() - last.getTime()) / 86400000) : Infinity;
 
   // The app's headline feature is a 30-year replay, so that is the hard floor.
-  // Yahoo used to serve ^GSPC back to 1927; since late 2026 public history
-  // starts in 1985, so a shortened series is a warning, not a failure.
+  // Yahoo serves ^SP500TR from 1988 (and ^GSPC, which used to go back to
+  // 1927, only from 1985), so a shortened series is a warning, not a failure.
   const problems = [];
   const warnings = [];
   if (stamps.length < 361) problems.push(`only ${stamps.length} monthly points (30-year replay needs 361)`);

@@ -15,10 +15,20 @@ export type PriceHistory = {
 };
 
 export const INDEXES: { symbol: string; name: string }[] = [
-  { symbol: "^GSPC", name: "S&P 500" },
+  // The total-return series, with dividends reinvested, matches what an index
+  // fund holder actually got.
+  { symbol: "^SP500TR", name: "S&P 500" },
   { symbol: "^DJI", name: "Dow Jones" },
   { symbol: "^IXIC", name: "Nasdaq" },
 ];
+
+// Older links and saved scenarios still name the price-only S&P 500.
+const REPLACED_INDEXES: Record<string, string> = { "^GSPC": "^SP500TR" };
+
+/** The symbol to use today for one read from a link or saved scenario. */
+export function currentSymbol(symbol: string) {
+  return REPLACED_INDEXES[symbol] ?? symbol;
+}
 
 export type HistoricalStats = {
   /** Yearly growth the price actually compounded at, in percent. */

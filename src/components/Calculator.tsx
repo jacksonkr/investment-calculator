@@ -13,7 +13,7 @@ import { NumberField } from "@/components/NumberField";
 import { Card, Segmented } from "@/components/ui";
 import { useHistory } from "@/components/useHistory";
 import { formatCompact } from "@/lib/format";
-import { INDEXES, formatMonth, historicalStats } from "@/lib/history";
+import { INDEXES, currentSymbol, formatMonth, historicalStats } from "@/lib/history";
 import { tap } from "@/lib/haptics";
 import { NATIVE } from "@/lib/native";
 import { loadSaved, storeSaved, type SavedScenario } from "@/lib/saved";
@@ -87,7 +87,7 @@ function readHash(hash: string): Scenario | null {
   inputs.years = Math.round(inputs.years);
 
   const scenario: Scenario = { ...DEFAULT_SCENARIO, inputs, real: params.get("real") === "1" };
-  const symbol = (params.get("s") ?? "").toUpperCase();
+  const symbol = currentSymbol((params.get("s") ?? "").toUpperCase());
   if (INDEXES.some((index) => index.symbol === symbol)) {
     scenario.mode = "index";
     scenario.indexSymbol = symbol;
@@ -227,6 +227,9 @@ function Workspace({ start }: { start: Scenario }) {
     return { start: slice[0].date, end: slice[months].date, stats: historicalStats(slice) };
   }, [loaded, deferred.years]);
   const shown = historical ? period?.stats : stats;
+  // Only used while looking back, which the server never renders (it renders
+  // the default plan), so it can't cause a hydration mismatch.
+  const thisYear = new Date().getFullYear();
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start">
@@ -259,20 +262,33 @@ function Workspace({ start }: { start: Scenario }) {
             step={25}
             prefix="$"
           />
-          <NumberField
-            label="Time invested"
-            value={inputs.years}
-            onChange={(value) => set("years")(Math.round(value))}
-            min={1}
-            max={60}
-            step={1}
-            suffix="yrs"
-            hint={
-              historical
-                ? `Counts backward: the investment starts ${inputs.years} year${inputs.years === 1 ? "" : "s"} ago and runs until today.`
-                : undefined
-            }
-          />
+          {historical ? (
+            // Looking back, people think in start years ("if I had invested in
+            // 2000"). The plan still stores years, counted back from today.
+            <NumberField
+              label="Start year"
+              value={thisYear - inputs.years}
+              onChange={(value) => set("years")(thisYear - Math.round(value))}
+              min={thisYear - LIMITS.years[1]}
+              max={thisYear - LIMITS.years[0]}
+              step={1}
+              hint={
+                period
+                  ? `Invests every month from ${formatMonth(period.start)} until today.`
+                  : `Invests every month from ${thisYear - inputs.years} until today.`
+              }
+            />
+          ) : (
+            <NumberField
+              label="Time invested"
+              value={inputs.years}
+              onChange={(value) => set("years")(Math.round(value))}
+              min={1}
+              max={60}
+              step={1}
+              suffix="yrs"
+            />
+          )}
         </fieldset>
 
         <fieldset className="space-y-4">
