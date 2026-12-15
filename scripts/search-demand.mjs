@@ -1,16 +1,16 @@
 // What are people typing? Pulls live autocomplete from the App Store search
 // box and Google (web and "app" intent) for a list of seed terms, then writes
-// company/search-demand.json and company/search-demand.md. No model, no key.
+// docs/search-demand.json and docs/search-demand.md. No model, no key.
 //
-//   node scripts/agents/search-demand.mjs [extra seed terms...]
+//   node scripts/search-demand.mjs [extra seed terms...]
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const OUT_JSON = join(ROOT, "company", "search-demand.json");
-const OUT_MD = join(ROOT, "company", "search-demand.md");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const OUT_JSON = join(ROOT, "docs", "search-demand.json");
+const OUT_MD = join(ROOT, "docs", "search-demand.md");
 
 const SEEDS = [
   "investment calculator",
@@ -93,7 +93,7 @@ writeFileSync(OUT_JSON, JSON.stringify({ date: today, seeds: SEEDS, results, top
 
 const md = [];
 md.push(`# Search demand, ${today}`, "");
-md.push("Live autocomplete, which reflects what people type most. App Store hints are", "ranked by Apple; Google rows carry Google's own relevance score. Rerun with", "`node scripts/agents/search-demand.mjs`.", "");
+md.push("Live autocomplete, which reflects what people type most. App Store hints are", "ranked by Apple; Google rows carry Google's own relevance score. Rerun with", "`node scripts/search-demand.mjs`.", "");
 md.push("## Words that recur across every list", "");
 md.push("| word | hits |", "|---|---|", ...top(words, 25).map(([w, c]) => `| ${w} | ${c} |`), "");
 md.push("## Phrases that recur", "");
@@ -108,5 +108,5 @@ for (const r of results) {
 writeFileSync(OUT_MD, md.join("\n") + "\n");
 
 const prev = (() => { try { return JSON.parse(readFileSync(OUT_JSON, "utf8")); } catch { return null; } })();
-console.log(`wrote company/search-demand.md and .json (${results.length} seeds${prev ? "" : ""})`);
+console.log(`wrote docs/search-demand.md and .json (${results.length} seeds${prev ? "" : ""})`);
 console.log("top words:", top(words, 12).map(([w, c]) => `${w}(${c})`).join(" "));
