@@ -33,7 +33,7 @@ Like the siblings, except for the ad and Windows:
 | Platform | State |
 |---|---|
 | iOS | Live as "Invest Calc: Compound Interest", **1.1** (2026-12-01), seller Media Jack Agency, App Store id 6817858884, bundle id `com.jacksonkr.InvestmentCalculator`, iOS 15.0+, 0 ratings. Already uses the scene lifecycle (`SceneDelegate.swift`, `363b528`). |
-| Android | Application id `com.jacksonkr.investmentcalculator`, `versionCode 3`, `versionName "1.1"`. **Never seen on Play**: whether a Play app record exists is unknown (the team's `play-uploader` service account gets 403 on it). Upload key `upload-keystore.jks` + `keystore.properties` at the repo root (gitignored). |
+| Android | Live on Google Play as "Invest Calc", developer account Media Jack Agency (Play Console app 4972399813726915667). Application id `com.jacksonkr.investmentcalculator`, `versionCode 3`, `versionName "1.1"` in the repo. The team's `play-uploader` service account has no access to it yet (403). Upload key `upload-keystore.jks` + `keystore.properties` at the repo root (gitignored). |
 | Web | Next.js app; where it is hosted is not recorded here. |
 | Windows | None, by decision. |
 
@@ -76,7 +76,7 @@ Store tooling in the repo: `store/asc.mjs` (App Store Connect API: `version`, `l
 - **Competitors** (iOS and web only; no Play results surfaced): compound-interest calculators project one line forward; "what if I invested" apps look back, usually for one lump sum. **None pairs a real-history replay with a 1,000-run range of futures**, which is Invest Calc's edge. What they have that it lacks: goal solving ("how long until X", "what rate is needed") and pre-1985 data.
 - **Listing rules it worked to**: the title stays "Invest Calc"; the first sentence of each description says what the user can do in under 15 words ("Replay a monthly plan against real S&P 500 history, then see 1,000 possible futures."); keywords and the Play short description mention compound interest, investment calculator, S&P 500, what if, historical; screenshots 1 and 2 show the historical replay and the range of futures.
 - **Deadlines it tracked**: iPhone Duo screenshots become mandatory for iOS 27.1 SDK builds from April 2027; Play target API 36 is set in `android/variables.gradle`.
-- **Still open from its reports**: App Store Connect and Play reporting access for downloads, crashes and ratings (the team reads the consoles instead, `portfolio/reports/`); whether the Play listing was ever submitted; the iOS listing file once said "Invest-Calc" while everything else says "Invest Calc" (the live name is "Invest Calc: Compound Interest").
+- **Still open from its reports**: App Store Connect and Play reporting access for downloads, crashes and ratings (the team reads the consoles instead, `portfolio/reports/`); the iOS listing file once said "Invest-Calc" while everything else says "Invest Calc" (the live name is "Invest Calc: Compound Interest").
 - **Play needs a financial features declaration** (set by hand in Play Console): educational, no financial services.
 
 ## On the Mac
