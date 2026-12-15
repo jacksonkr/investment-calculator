@@ -6,7 +6,7 @@ What the Mac must build and check after pulling work made on the PC. Newest sect
 
 Nothing in the app changed. The repo lost `company/` and `scripts/agents/run.mjs` / `scheduled.sh`; `smoke.mjs` and `search-demand.mjs` moved to `scripts/`.
 
-- [ ] Unload and delete the launchd jobs that ran the old operator and the daily smoke check, or they will fail every Friday now that `scripts/agents/scheduled.sh` is gone: `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.investcalc.agents.operator.plist` (and the smoke job's plist if there is one, `ls ~/Library/LaunchAgents | grep -i investcalc`), then remove the plists. `~/.config/invest-calc/agents.env` is no longer used; delete it if nothing else reads it.
+- [x] Done by the Mac session on 2026-12-15, before this commit was pushed: `com.investcalc.agents.operator` unloaded and its plist moved to `~/.investcalc-retired/`; no other Invest Calc launchd job or crontab entry exists. Original step: unload and delete the launchd jobs that ran the old operator and the daily smoke check, or they will fail every Friday now that `scripts/agents/scheduled.sh` is gone: `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.investcalc.agents.operator.plist` (and the smoke job's plist if there is one, `ls ~/Library/LaunchAgents | grep -i investcalc`), then remove the plists. `~/.config/invest-calc/agents.env` is no longer used; delete it if nothing else reads it.
 - [ ] Delete the local `agent-ops` branch after pulling `main` (it is behind `main`).
 - [ ] `node scripts/smoke.mjs` prints `OK`.
 
