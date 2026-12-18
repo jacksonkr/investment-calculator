@@ -33,7 +33,7 @@ Like the siblings, except for the ad and Windows:
 | Platform | State |
 |---|---|
 | iOS | Live as "Invest Calc: Compound Interest", **1.1** (2026-12-01), seller Media Jack Agency, App Store id 6817858884, bundle id `com.jacksonkr.InvestmentCalculator`, iOS 15.0+, 0 ratings. Already uses the scene lifecycle (`SceneDelegate.swift`, `363b528`). |
-| Android | Live on Google Play as "Invest Calc", developer account Media Jack Agency (Play Console app 4972399813726915667). Application id `com.jacksonkr.investmentcalculator`, `versionCode 3`, `versionName "1.1"` in the repo. The team's `play-uploader` service account has no access to it yet (403). Upload key `upload-keystore.jks` + `keystore.properties` at the repo root (gitignored). |
+| Android | Live on Google Play as "Invest Calc", **1.0** (2026-10-06, as the public page showed on 2026-12-18: no Android 1.1 has been released), developer account Media Jack Agency (Play Console app 4972399813726915667). Application id `com.jacksonkr.investmentcalculator`, `versionCode 3`, `versionName "1.1"` in the repo. The team's `play-uploader` service account has had access to it since 2026-12-17. Upload key `upload-keystore.jks` + `keystore.properties` at the repo root (gitignored). |
 | Web | Next.js app; where it is hosted is not recorded here. |
 | Windows | None, by decision. |
 
@@ -42,7 +42,7 @@ Like the siblings, except for the ad and Windows:
 - **`main` is the only branch.** (`agent-ops` was the old company's branch; it is behind `main` and can be deleted.)
 - **The repo is public.** Never commit a key, a token, a keystore, or anything from `~/.config`.
 - **Two machines.** The Mac builds and uploads iOS (and holds the App Store Connect key for `store/asc.mjs`); the Windows PC builds Android. `docs/mac-checklist.md` lists what the Mac must build and check after a pull. Keep it current in the same commit as any change that reaches iOS.
-- **Versions** today are typed by hand (`versionCode`/`versionName` in `android/app/build.gradle`, `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` in `ios/App/App.xcodeproj/project.pbxproj`, which still say 1.0 / 1 while 1.1 is live). The family rule is the git commit count, `1.1.<count>` here (1.1 is live; the count was 18 on 2026-12-15, above `versionCode 3`). Moving to it is open work: a Gradle `gitCommitCount()` as in Img2Gif and an Xcode "Set Build Version from Git" build phase on the Mac.
+- **Versions** today are typed by hand (`versionCode`/`versionName` in `android/app/build.gradle`, `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` in `ios/App/App.xcodeproj/project.pbxproj`, which say 1.1 / 1). The family rule is the git commit count, `1.1.<count>` here (1.1 is live; the count was 18 on 2026-12-15, above `versionCode 3`). Moving to it is open work: a Gradle `gitCommitCount()` as in Img2Gif and an Xcode "Set Build Version from Git" build phase on the Mac.
 - **A release build is launched on a device before it is uploaded**, on both platforms, and on iOS on a phone on the current iOS.
 - `git push`, merging, store submissions, listing changes going live and anything that spends money are the owner's, as for every Blue RnD app. Commit messages carry no Co-Authored-By or "Generated with" line.
 
@@ -66,7 +66,7 @@ node scripts/search-demand.mjs   # App Store + Google autocomplete for 20 seed t
 
 There is no unit test suite yet (`src/lib/simulate.ts` and `src/lib/history.ts` hold all the math and are the place to start one).
 
-Store tooling in the repo: `store/asc.mjs` (App Store Connect API: `version`, `listing`, `screenshots`, `build`, `status`, `submit`; Mac only, key in `~/.appstoreconnect/`) and `store/play/publish.mjs` (Play listing text and graphics; dry run unless `--commit`; defaults to `~/.config/google-play/service-account.json`, which was never created). For uploads and releases the team uses its own `portfolio/tools/play-upload.mjs` with the `play-uploader` service account, once the owner gives it access to this app in Play Console (Users and permissions).
+Store tooling in the repo: `store/asc.mjs` (App Store Connect API: `version`, `listing`, `screenshots`, `build`, `status`, `submit`; Mac only, key in `~/.appstoreconnect/`) and `store/play/publish.mjs` (Play listing text and graphics; dry run unless `--commit`; defaults to `~/.config/google-play/service-account.json`, which was never created). For uploads and releases the team uses its own `portfolio/tools/play-upload.mjs` with the `play-uploader` service account (access since 2026-12-17). The Play contact email is `developer@bluernd.com`, as on every Blue RnD app; `store/play/listing.json` holds the same address, so `publish.mjs --commit` does not put another one back.
 
 ## Things learned by the old operator (2026-11-28 to 2026-12-03)
 
