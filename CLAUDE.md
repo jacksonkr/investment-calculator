@@ -55,6 +55,8 @@ Like the siblings, except for the ad and Windows:
 ```sh
 npm run dev
 npm run lint
+npm run typecheck
+npm test                      # node:test on src/lib (test/*.test.mjs)
 npm run build                 # web
 npm run build:android         # static export synced into android/
 npm run build:ios             # static export synced into ios/ (Mac)
@@ -64,7 +66,7 @@ node scripts/smoke.mjs        # model-free check that the price source answers
 node scripts/search-demand.mjs   # App Store + Google autocomplete for 20 seed terms -> docs/search-demand.{md,json}
 ```
 
-There is no unit test suite yet (`src/lib/simulate.ts` and `src/lib/history.ts` hold all the math and are the place to start one).
+`npm test` covers the worst-drop and recovery math in `src/lib/history.ts` and guards `src/` against advice wording; `src/lib/simulate.ts` has no tests yet.
 
 Store tooling in the repo: `store/asc.mjs` (App Store Connect API: `version`, `listing`, `screenshots`, `build`, `status`, `submit`; Mac only, key in `~/.appstoreconnect/`) and `store/play/publish.mjs` (Play listing text and graphics; dry run unless `--commit`; defaults to `~/.config/google-play/service-account.json`, which was never created). For uploads and releases the team uses its own `portfolio/tools/play-upload.mjs` with the `play-uploader` service account (access since 2026-12-17). The Play contact email is `developer@bluernd.com`, as on every Blue RnD app; `store/play/listing.json` holds the same address, so `publish.mjs --commit` does not put another one back.
 

@@ -2,6 +2,13 @@
 
 What the Mac must build and check after pulling work made on the PC. Newest section first. Tick a box only when the step was done, and say what was run.
 
+## 2026-12-30: the worst-drop insight is descriptive
+
+Web code only (`src/components/HistoryResults.tsx`, `src/lib/history.ts`); no native change. It reaches iOS with the next build.
+
+- [ ] `npm ci && npm test && npm run build:ios`, then run on the iPhone.
+- [ ] In a market index replay (S&P 500, 30 years), "What this shows" reads "The hardest stretch was Oct 2007 to Feb 2009, when the price fell 51%. It was back at its earlier high in Mar 2012, 3.1 years after the low." and no longer says "Staying invested…".
+
 ## 2026-12-15: the Blue RnD team takes over; the old company is retired
 
 Nothing in the app changed. The repo lost `company/` and `scripts/agents/run.mjs` / `scheduled.sh`; `smoke.mjs` and `search-demand.mjs` moved to `scripts/`.

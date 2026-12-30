@@ -29,5 +29,5 @@
       "play/phone-5.png"
     ]
   },
-  "releaseNotes": "New in 1.1: the S&P 500 now includes reinvested dividends, as an index fund holder would have received them, and you can pick the year a look-back plan starts."
+  "releaseNotes": "New in 1.1:\n- The S&P 500 replay now includes reinvested dividends, as an index fund holder would have received them.\n- Pick the year a look-back plan starts.\n- The biggest drop in a replay now shows when the price got back to its earlier high."
 }
