@@ -60,12 +60,31 @@ export type Backtest = {
   capped: boolean;
   /** Compound yearly growth of the price itself over the period, as a fraction. */
   yearlyGrowth: number;
-  worstDrop: { depth: number; from: string; to: string } | null;
+  /**
+   * The deepest fall of the price from an earlier high: the high (`from`), the
+   * low (`to`), and the first month the price was back at that high
+   * (`recovered`, null if it never got back within the period).
+   */
+  worstDrop: { depth: number; from: string; to: string; recovered: string | null } | null;
   bestYear: { year: string; change: number } | null;
   worstYear: { year: string; change: number } | null;
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Whole months from one "YYYY-MM" to a later one. */
+export function monthsBetween(from: string, to: string) {
+  const [fy, fm] = from.split("-").map(Number);
+  const [ty, tm] = to.split("-").map(Number);
+  return (ty - fy) * 12 + (tm - fm);
+}
+
+/** 7 -> "7 months", 30 -> "2.5 years" */
+export function formatDuration(months: number) {
+  if (months < 12) return `${months} month${months === 1 ? "" : "s"}`;
+  const years = months / 12;
+  return `${years % 1 === 0 ? years : years.toFixed(1)} year${years === 1 ? "" : "s"}`;
+}
 
 /** "2009-03" -> "Mar 2009" */
 export function formatMonth(date: string) {
@@ -123,12 +142,21 @@ export function backtest(prices: PricePoint[], inputs: Inputs): Backtest {
 
   let peak = slice[0];
   let worstDrop: Backtest["worstDrop"] = null;
-  for (const point of slice) {
+  let worstPeak = peak;
+  let worstLow = 0;
+  for (let i = 0; i < slice.length; i++) {
+    const point = slice[i];
     if (point.close > peak.close) peak = point;
     const depth = 1 - point.close / peak.close;
     if (depth > (worstDrop?.depth ?? 0)) {
-      worstDrop = { depth, from: peak.date, to: point.date };
+      worstDrop = { depth, from: peak.date, to: point.date, recovered: null };
+      worstPeak = peak;
+      worstLow = i;
     }
+  }
+  if (worstDrop) {
+    const back = slice.slice(worstLow + 1).find((point) => point.close >= worstPeak.close);
+    worstDrop.recovered = back?.date ?? null;
   }
 
   // Calendar-year changes, from each December close to the next.

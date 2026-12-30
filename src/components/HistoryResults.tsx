@@ -5,7 +5,7 @@ import { ChartFrame, bandPath, linePath } from "@/components/ChartFrame";
 import { ShareReport } from "@/components/ShareReport";
 import { CONTRIB, GROWTH, Card, Insights, Legend, StatTile } from "@/components/ui";
 import { formatChange, formatCompact, formatMoney, formatPercent } from "@/lib/format";
-import { backtest, formatMonth, type PriceHistory } from "@/lib/history";
+import { backtest, formatDuration, formatMonth, monthsBetween, type PriceHistory } from "@/lib/history";
 import { describePlan, type Report } from "@/lib/report";
 import type { Inputs } from "@/lib/simulate";
 
@@ -198,7 +198,11 @@ export function HistoryResults({ history, inputs }: { history: PriceHistory; inp
             ? `${formatPercent(growth / final.balance)} of the final balance is growth, not money you put in.`
             : `This plan would have ended ${formatCompact(-growth)} below what was put in.`,
           worstDrop
-            ? `The hardest stretch was ${formatMonth(worstDrop.from)} to ${formatMonth(worstDrop.to)}, when the price fell ${formatPercent(worstDrop.depth)}. Staying invested through drops like that is the price of the long-run growth.`
+            ? `The hardest stretch was ${formatMonth(worstDrop.from)} to ${formatMonth(worstDrop.to)}, when the price fell ${formatPercent(worstDrop.depth)}. ${
+                worstDrop.recovered
+                  ? `It was back at its earlier high in ${formatMonth(worstDrop.recovered)}, ${formatDuration(monthsBetween(worstDrop.to, worstDrop.recovered))} after the low.`
+                  : `By ${formatMonth(final.date)} it had not yet returned to its earlier high.`
+              }`
             : null,
           bestYear && worstYear && bestYear.year !== worstYear.year
             ? `Single years varied widely: the best was ${bestYear.year} (${formatPercent(bestYear.change)}) and the worst was ${worstYear.year} (${formatPercent(worstYear.change)}).`
