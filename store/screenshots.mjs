@@ -131,7 +131,10 @@ try {
       const file = join(HERE, shot.file);
       await page.screenshot({ path: file });
       // App Store Connect and Play reject PNGs with an alpha channel.
-      if (execFileSync("sips", ["-g", "hasAlpha", file]).toString().includes("hasAlpha: yes")) {
+      if (process.platform !== "darwin") {
+        // No sips off the Mac: Pillow drops the alpha channel instead.
+        execFileSync("python", ["-c", "import sys; from PIL import Image; f = sys.argv[1]; Image.open(f).convert('RGB').save(f)", file]);
+      } else if (execFileSync("sips", ["-g", "hasAlpha", file]).toString().includes("hasAlpha: yes")) {
         const tmp = `${file}.jpg`;
         execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "100", file, "--out", tmp]);
         execFileSync("sips", ["-s", "format", "png", tmp, "--out", file]);
